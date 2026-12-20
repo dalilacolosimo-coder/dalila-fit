@@ -1,1 +1,274 @@
-index.html
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#f8edf1">
+<title>DALILA FIT</title>
+<style>
+:root{--pink:#d69bb2;--light:#f9edf2;--cream:#fffaf7;--dark:#493b42;--muted:#927d87}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:85px}
+header{background:var(--light);padding:25px 20px 20px;border-radius:0 0 28px 28px}
+.logo{font-size:27px;font-weight:800;letter-spacing:2px;color:#a86f89}
+.sub{font-size:12px;color:var(--muted);letter-spacing:2px}
+main{padding:18px}
+h2{font-size:21px;margin:12px 0}
+h3{font-size:16px;margin:8px 0}
+p{line-height:1.5}
+.card{background:white;border:1px solid #f0e2e8;border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #9d778010}
+.hero{background:linear-gradient(135deg,#f3dce6,#fff4ed);border-radius:22px;padding:22px;margin-bottom:18px}
+.hero h2{font-size:25px}
+.small{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:13px;background:var(--pink);color:white;padding:12px 16px;font-weight:650;font-size:14px;cursor:pointer}
+button.secondary{background:var(--light);color:#96677d}
+button:active{opacity:.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--light);border-radius:15px;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #efdee6;display:flex;justify-content:space-around;padding:9px 2px max(9px,env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:var(--muted);padding:7px 3px;font-size:11px;display:flex;flex-direction:column;gap:4px;align-items:center}
+nav button.active{color:#ae718c}
+nav span{font-size:20px}
+section{display:none}
+section.active{display:block}
+.video{display:block;color:#a56f88;text-decoration:none;background:#fbf0f4;padding:12px;border-radius:12px;margin:8px 0;font-weight:600}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ead9e1;border-radius:12px;background:white;color:var(--dark);font:inherit;margin:6px 0}
+label{font-size:13px;color:var(--muted)}
+.check{display:flex;gap:9px;align-items:center;margin:10px 0}
+.check input{width:auto}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DALILA FIT ♡</div>
+<div class="sub">YOUR BODY · YOUR ROUTINE · YOUR PROGRESS</div>
+</header>
+
+<main>
+<section id="home" class="active">
+<div class="hero">
+<div class="small">IL TUO SPAZIO DI BENESSERE</div>
+<h2>Un piccolo passo alla volta. ✨</h2>
+<p>Non serve essere perfetta. Serve prenderti cura di te.</p>
+<button onclick="show('programma')">Vai al tuo allenamento →</button>
+</div>
+<h2>La tua giornata</h2>
+<div class="grid">
+<div class="stat"><div class="small">ALLENAMENTI COMPLETATI</div><h2 id="count">0</h2></div>
+<div class="stat"><div class="small">IL TUO OBIETTIVO</div><h3>Costanza ♡</h3></div>
+</div>
+<div class="card">
+<h3>💗 Frase del giorno</h3>
+<p id="quote">Non devi fare tutto oggi. Devi solo iniziare.</p>
+</div>
+<div class="card">
+<h3>🌸 Come ti senti oggi?</h3>
+<select id="mood" onchange="save('mood',this.value)">
+<option value="">Scegli come ti senti</option>
+<option>Carica e motivata</option><option>Un po' stanca</option><option>Ho bisogno di riposo</option><option>Ho qualche dolore</option>
+</select>
+<button class="secondary" onclick="show('routine')">Adatta la mia routine</button>
+</div>
+</section>
+
+<section id="programma">
+<h2>Il tuo programma ♡</h2>
+<p class="small">Lunedì – Giovedì · Livello intermedio · 20–30 minuti</p>
+<div id="days"></div>
+<div class="card">
+<h3>🎥 I tuoi video originali</h3>
+<a class="video" target="_blank" href="https://www.youtube.com/watch?v=KU5T_V1tp90">▶ Video riscaldamento</a>
+<a class="video" target="_blank" href="https://www.youtube.com/watch?v=s2ixt5_JMh4">▶ Allenamento intenso glutei</a>
+<a class="video" target="_blank" href="https://www.youtube.com/watch?v=125vIm7iwSA">▶ Cardio 1</a>
+<a class="video" target="_blank" href="https://www.youtube.com/watch?v=_gdu5d0GD70">▶ Cardio 2</a>
+<p class="small">Gli altri video verranno aggiunti quando recupereremo tutti i tuoi link. Non sostituiamo i tuoi video con altri.</p>
+</div>
+</section>
+
+<section id="routine">
+<h2>Smart Routine 🌷</h2>
+<p>Adatta la giornata alle tue energie. Puoi cambiare modalità quando vuoi.</p>
+<div class="card">
+<label>Seleziona la tua modalità</label>
+<select id="mode" onchange="adapt()">
+<option value="normal">Giornata normale</option>
+<option value="cycle">Sono nel periodo del ciclo</option>
+<option value="tired">Sono stanca</option>
+<option value="busy">Ho poco tempo / sono impegnata</option>
+<option value="pain">Ho dolori o fastidi</option>
+<option value="rest">Ho bisogno di recuperare</option>
+</select>
+<div id="advice" style="margin-top:14px">Puoi seguire il programma previsto, rispettando le tue energie.</div>
+</div>
+<div class="card">
+<h3>Ricorda</h3>
+<p>Non devi recuperare gli allenamenti saltati tutti insieme. Il riposo fa parte del percorso.</p>
+</div>
+</section>
+
+<section id="food">
+<h2>Alimentazione 🍓</h2>
+<p class="small">Idee equilibrate, senza diete rigide.</p>
+<div class="card">
+<h3>Il tuo menu giornaliero</h3>
+<label>Colazione</label><input id="breakfast" placeholder="Cosa hai mangiato?" onchange="save('breakfast',this.value)">
+<label>Pranzo</label><input id="lunch" placeholder="Cosa hai mangiato?" onchange="save('lunch',this.value)">
+<label>Spuntino</label><input id="snack" placeholder="Cosa hai mangiato?" onchange="save('snack',this.value)">
+<label>Cena</label><input id="dinner" placeholder="Cosa hai mangiato?" onchange="save('dinner',this.value)">
+</div>
+<div class="card">
+<h3>🥗 Idee per i pasti</h3>
+<p>Colazione: yogurt, frutta e cereali.</p>
+<p>Pranzo: pasta, verdure e una fonte proteica.</p>
+<p>Spuntino: frutta e frutta secca.</p>
+<p>Cena: uova, pesce o legumi con verdure e pane.</p>
+<p class="small">Sono esempi generali, non un piano alimentare personalizzato.</p>
+</div>
+<div class="card">
+<h3>🛒 Lista della spesa</h3>
+<input id="newitem" placeholder="Aggiungi un alimento">
+<button onclick="addItem()">Aggiungi</button>
+<div id="shopping"></div>
+</div>
+</section>
+
+<section id="progressi">
+<h2>I tuoi progressi 🌸</h2>
+<div class="card">
+<h3>📅 Diario personale</h3>
+<label>Scrivi come è andata oggi</label>
+<textarea id="diary" rows="4" placeholder="Oggi mi sono sentita..."></textarea>
+<button onclick="saveDiary()">Salva nel diario</button>
+<div id="diarylist"></div>
+</div>
+<div class="card">
+<h3>🏆 Allenamenti completati</h3>
+<h2 id="progresscount">0</h2>
+<p class="small">Ogni allenamento è un piccolo traguardo.</p>
+</div>
+<div class="card">
+<h3>Le mie misure (facoltative)</h3>
+<label>Peso (facoltativo)</label><input id="weight" type="number" placeholder="kg">
+<label>Note personali</label><textarea id="notes" rows="2" placeholder="Come mi sento?"></textarea>
+<button onclick="saveMeasures()">Salva</button>
+<p class="small">Non è necessario pesarsi o misurarsi per vedere i propri progressi.</p>
+</div>
+</section>
+
+<section id="profilo">
+<h2>Il tuo profilo ♡</h2>
+<div class="card">
+<h3>La tua attrezzatura</h3>
+<p>✓ Tappetino</p><p>✓ Manubri</p><p>✓ Elastici</p><p>✓ Step</p><p>✓ Tapis roulant</p>
+</div>
+<div class="card">
+<h3>Le tue preferenze</h3>
+<label>Nome visualizzato</label><input id="username" value="Dalila" onchange="save('username',this.value)">
+<label>Obiettivo personale</label><textarea id="goal" placeholder="Scrivi il tuo obiettivo" onchange="save('goal',this.value)"></textarea>
+</div>
+<div class="card">
+<h3>💗 Il tuo percorso</h3>
+<p>Costruisci abitudini sane, rispetta il tuo corpo e concediti il recupero.</p>
+</div>
+</section>
+</main>
+
+<nav>
+<button class="active" onclick="show('home',this)"><span>⌂</span>Home</button>
+<button onclick="show('programma',this)"><span>♡</span>Workout</button>
+<button onclick="show('routine',this)"><span>🌷</span>Routine</button>
+<button onclick="show('food',this)"><span>🍓</span>Cibo</button>
+<button onclick="show('progressi',this)"><span>▤</span>Progressi</button>
+<button onclick="show('profilo',this)"><span>☺</span>Profilo</button>
+</nav>
+
+<footer>DALILA FIT · Il tuo benessere, al tuo ritmo ♡</footer>
+
+<script>
+const days=[
+["Lunedì","🍑 Glutei e gambe","Attivazione e forza"],
+["Martedì","🧘 Pilates, addome e vita","Core e postura"],
+["Mercoledì","💪 Parte superiore e cardio leggero","Schiena, braccia e resistenza"],
+["Giovedì","🌸 Full body","Forza e mobilità"]
+];
+let completed=JSON.parse(localStorage.getItem('completed')||'[]');
+function show(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('nav button').forEach(b=>{if(b.getAttribute('onclick').includes(id))b.classList.add('active')});
+window.scrollTo(0,0);
+}
+function renderDays(){
+document.getElementById('days').innerHTML=days.map((d,i)=>`
+<div class="card">
+<div class="small">${d[0].toUpperCase()}</div>
+<h3>${d[1]}</h3><p>${d[2]}</p>
+<div class="small">Durata indicativa: 20–30 minuti</div>
+${i===0?'<a class="video" target="_blank" href="https://www.youtube.com/watch?v=KU5T_V1tp90">▶ Riscaldamento</a><a class="video" target="_blank" href="https://www.youtube.com/watch?v=s2ixt5_JMh4">▶ Allenamento glutei</a>':''}
+${i===2?'<a class="video" target="_blank" href="https://www.youtube.com/watch?v=125vIm7iwSA">▶ Cardio</a><a class="video" target="_blank" href="https://www.youtube.com/watch?v=_gdu5d0GD70">▶ Cardio 2</a>':''}
+<p class="small">${i===1||i===3?'Video specifici da completare con i tuoi link originali.':''}</p>
+<button class="${completed.includes(i)?'secondary':''}" onclick="toggleDay(${i})">${completed.includes(i)?'✓ Completato':'Segna come completato'}</button>
+</div>`).join('');
+updateCount();
+}
+function toggleDay(i){
+completed=completed.includes(i)?completed.filter(x=>x!==i):[...completed,i];
+localStorage.setItem('completed',JSON.stringify(completed));renderDays();
+}
+function updateCount(){
+document.getElementById('count').textContent=completed.length;
+document.getElementById('progresscount').textContent=completed.length;
+}
+function save(k,v){localStorage.setItem(k,v)}
+function adapt(){
+let m=document.getElementById('mode').value;
+let a={
+normal:"Segui il programma previsto e ascolta il tuo corpo.",
+cycle:"Scegli in base a come ti senti. Se hai crampi o stanchezza, preferisci riposo o movimento dolce. Non forzarti.",
+tired:"Puoi ridurre la durata, fare mobilità o riposare. Non devi recuperare dopo.",
+busy:"Se hai poco tempo, puoi rimandare la sessione. Non accumulare gli allenamenti.",
+pain:"Evita gli esercizi che provocano dolore. Se il dolore persiste o è importante, chiedi consiglio a un professionista.",
+rest:"Oggi il recupero è il tuo allenamento. Riposo, relax e stretching delicato solo se ti fa stare bene."
+};
+document.getElementById('advice').textContent=a[m];save('mode',m);
+}
+function addItem(){
+let v=document.getElementById('newitem').value.trim();if(!v)return;
+let a=JSON.parse(localStorage.getItem('shopping')||'[]');a.push(v);
+localStorage.setItem('shopping',JSON.stringify(a));document.getElementById('newitem').value='';renderShopping();
+}
+function renderShopping(){
+let a=JSON.parse(localStorage.getItem('shopping')||'[]');
+document.getElementById('shopping').innerHTML=a.map((v,i)=>`<div class="check"><input type="checkbox"><span>${v}</span><button class="secondary" onclick="removeItem(${i})">×</button></div>`).join('');
+}
+function removeItem(i){let a=JSON.parse(localStorage.getItem('shopping')||'[]');a.splice(i,1);save('shopping',JSON.stringify(a));renderShopping()}
+function saveDiary(){
+let v=document.getElementById('diary').value.trim();if(!v)return;
+let a=JSON.parse(localStorage.getItem('diarylist')||'[]');
+a.unshift({date:new Date().toLocaleDateString('it-IT'),text:v});
+save('diarylist',JSON.stringify(a));document.getElementById('diary').value='';renderDiary();
+}
+function renderDiary(){
+let a=JSON.parse(localStorage.getItem('diarylist')||'[]');
+document.getElementById('diarylist').innerHTML=a.map(x=>`<div class="card"><b>${x.date}</b><p>${escapeText(x.text)}</p></div>`).join('');
+}
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveMeasures(){
+save('weight',document.getElementById('weight').value);
+save('notes',document.getElementById('notes').value);
+alert('Dati salvati su questo dispositivo ♡');
+}
+['breakfast','lunch','snack','dinner','username','goal','weight','notes'].forEach(k=>{
+let el=document.getElementById(k);if(el&&localStorage.getItem(k)!==null)el.value=localStorage.getItem(k);
+});
+document.getElementById('mode').value=localStorage.getItem('mode')||'normal';
+renderDays();renderShopping();renderDiary();adapt();
+</script>
+</body>
+</html>
+
